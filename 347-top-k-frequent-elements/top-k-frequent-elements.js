@@ -5,24 +5,31 @@
  */
 var topKFrequent = function(nums, k) {
     
-    let map = new Map();
-    
-    for(let num of nums){
-        map.set(num, (map.get(num) || 0)+1 )
+ let map = new Map();
+ for(let i=0; i<nums.length; i++){
+    let key= nums[i]
+    if(! map.has(key)){
+        map.set(key, 1)
+    }else{
+        let valueOfKey = map.get(key)
+        map.set(key, valueOfKey + 1)
     }
-    let bucket= Array.from({length:nums.length + 1},()=>[]);
+ }
+ // Bucket sort on that hash map 
+    let bucket = Array.from({length: nums.length +1}, ()=>[])
+    for(const [key, value] of map.entries()){
+        bucket[value].push(key);
+    }
+    let output= [];
+    for(let i=bucket.length-1; i>0; i--){
+       for(const num of bucket[i]){
+        output.push(num)
+        if(output.length == k) return output;
+       }
 
-    for(let [num, freq] of map.entries()){
-        bucket[freq].push(num);
+       
+        
     }
-    // reverse
-    let result=[]
-    for(let i= bucket.length-1; i>=0 && result.length <k ; i--){
-        if(bucket[i].length > 0){
-            result.push(...bucket[i])
-        }
-    }
-    return result.slice(0,k)
-
+    return output;
 }
    
